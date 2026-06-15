@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منيو مطعم فودو - Voodoo Menu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-dark: #07080a;
+            --voodoo-purple: #8a2be2;
+            --voodoo-orange: #ff5e00;
+            --card-bg: rgba(17, 19, 25, 0.92); /* شفافية بسيطة لإظهار جمال الخلفية */
+            --text-white: #ffffff;
+            --text-gray: #a0a5b0;
+            --whatsapp-color: #25D366;
+            --gold: #ffd700;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            /* تأثير خلفية ممتدة مليئة برمزيات المأكولات السريعة (البرجر والبطاطس والبيتزا والدجاج) */
+            background-image: 
+                radial-gradient(circle at top right, rgba(138, 43, 226, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at bottom left, rgba(255, 94, 0, 0.15) 0%, transparent 50%),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='%23ffffff' fill-opacity='0.035'%3E%3Cpath d='M15 15h2v2h-2zm0 4h2v2h-2zm20-4c1-2 3-3 5-3s4 1 5 3a6 6 0 0 1-10 0zm3 1h4a2 2 0 0 0-4 0zm-3 4h10v1H35zm0 2h10v1H35zm35-7h8v4h-8zm2 2h4v1h-4zm-2 4h8v1h-8zm-55 45h6v4h-6zm1-15h4v1h-4zm35 10h2v2h-2zm0 4h2v2h-2zm25-14c1-2 3-3 5-3s4 1 5 3a6 6 0 0 1-10 0zm3 1h4a2 2 0 0 0-4 0zm-3 4h10v1H85zm0 2h10v1H85zm-65 40h8v4h-8zm2 2h4v1h-4zm-2 4h8v1h-8zm45-7h6v4h-6zm1-15h4v1h-4z'/%3E%3Ctext x='10' y='45' font-size='18'%3E🍔%3C/text%3E%3Ctext x='70' y='45' font-size='16'%3E🍟%3C/text%3E%3Ctext x='40' y='95' font-size='15'%3E🍕%3C/text%3E%3Ctext x='95' y='95' font-size='17'%3E🍗%3C/text%3E%3Ctext x='100' y='25' font-size='14'%3E🥤%3C/text%3E%3Ctext x='45' y='25' font-size='15'%3E🌮%3C/text%3E%3C/g%3E%3C/svg%3E");
+            background-repeat: repeat;
+            color: var(--text-white);
+            padding: 20px 15px;
+            display: flex;
+            justify-content: center;
+            overflow-x: hidden;
+        }
+
+        .voodoo-container {
+            max-width: 480px;
+            width: 100%;
+            position: relative;
+        }
+
+        /* استيكرات نيون متحركة تطفو في الخلفية */
+        .floating-sticker {
+            position: absolute;
+            font-size: 32px;
+            opacity: 0.3;
+            z-index: 0;
+            pointer-events: none;
+            filter: drop-shadow(0 0 10px rgba(255, 94, 0, 0.5));
+            animation: floatAround 5s ease-in-out infinite alternate;
+        }
+        .st-1 { top: 3%; left: -25px; animation-delay: 0s; filter: drop-shadow(0 0 12px var(--voodoo-purple)); }
+        .st-2 { top: 22%; right: -25px; font-size: 38px; animation-delay: 1.2s; }
+        .st-3 { top: 48%; left: -30px; animation-delay: 2.5s; filter: drop-shadow(0 0 12px var(--voodoo-purple)); }
+        .st-4 { top: 72%; right: -25px; animation-delay: 3.8s; }
+
+        @keyframes floatAround {
+            0% { transform: translateY(0) rotate(-10deg) scale(0.9); }
+            100% { transform: translateY(-20px) rotate(15deg) scale(1.1); }
+        }
+
+        /* هيدر مطعم فودو الرئيسي */
+        .voodoo-header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, rgba(138, 43, 226, 0.18) 0%, rgba(255, 94, 0, 0.12) 100%);
+            backdrop-filter: blur(8px);
+            border-radius: 28px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
+            margin-bottom: 25px;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .voodoo-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--voodoo-purple), var(--voodoo-orange));
+        }
+
+        .voodoo-logo {
+            font-size: 42px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            background: linear-gradient(45deg, #b366ff, #ff7b25);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 35px rgba(138, 43, 226, 0.5);
+            margin-bottom: 5px;
+        }
+
+        .voodoo-header p {
+            font-size: 14px;
+            color: #fff;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .promo-badge {
+            display: inline-block;
+            background: linear-gradient(90deg, var(--voodoo-orange), #ff8800);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 15px;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(255, 94, 0, 0.4);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.04); }
+            100% { transform: scale(1); }
+        }
+
+        /* عناوين الأقسام */
+        .section-title {
+            font-size: 18px;
+            font-weight: 900;
+            color: #fff;
+            margin: 35px 0 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(17, 19, 25, 0.85);
+            backdrop-filter: blur(5px);
+            padding: 12px 16px;
+            border-radius: 16px;
+            border-right: 4px solid var(--voodoo-orange);
+            border-left: 1px solid rgba(255,255,255,0.05);
+            z-index: 1;
+            position: relative;
+        }
+
+        .section-title.purple {
+            border-right-color: var(--voodoo-purple);
+        }
+
+        .title-content {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .title-tag {
+            font-size: 10px;
+            background: rgba(255,255,255,0.08);
+            padding: 2px 8px;
+            border-radius: 8px;
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        /* كروت الوجبات */
+        .item-card {
+            background-color: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            overflow: hidden;
+            margin-bottom: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+            z-index: 1;
+            position: relative;
+        }
+
+        .item-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 94, 0, 0.4);
+            box-shadow: 0 15px 35px rgba(255, 94, 0, 0.15);
+        }
+
+        /* حاوية الصورة وعليها الاستيكر البوب الدائري */
+        .item-image-box {
+            width: 100%;
+            height: 200px;
+            position: relative;
+            background-color: #151821;
+        }
+
+        .item-image-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .card-pop-sticker {
+            position: absolute;
+            bottom: -15px;
+            left: 20px;
+            background: #fff;
+            font-size: 22px;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+            z-index: 2;
+            animation: popWiggle 2.5s infinite ease-in-out;
+        }
+
+        @keyframes popWiggle {
+            0%, 100% { transform: scale(1) rotate(-5deg); }
+            50% { transform: scale(1.15) rotate(10deg); }
+        }
+
+        .item-status-tag {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(7, 8, 10, 0.85);
+            backdrop-filter: blur(5px);
+            color: var(--gold);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+
+        /* محتوى الكارت الداخلي */
+        .item-details {
+            padding: 25px 20px 20px;
+        }
+
+        .item-name {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-white);
+            margin-bottom: 8px;
+        }
+
+        .item-description {
+            font-size: 12px;
+            color: var(--text-gray);
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+
+        /* حاوية الأسعار */
+        .price-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .price-box {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 8px;
+            border-radius: 14px;
+            text-align: center;
+        }
+
+        .price-type {
+            font-size: 11px;
+            color: var(--text-gray);
+            display: block;
+            margin-bottom: 3px;
+        }
+
+        .price-value {
+            font-size: 15px;
+            font-weight: 700;
+            color: #25D366;
+        }
+
+        /* أزرار الطلب السفلية */
+        .action-bar {
+            display: flex;
+            gap: 12px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            padding-top: 15px;
+        }
+
+        .action-btn {
+            flex: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px;
+            border-radius: 14px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            color: #fff;
+            transition: all 0.2s ease;
+        }
+
+        .action-btn.whatsapp {
+            background-color: var(--whatsapp-color);
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.2);
+        }
+
+        .action-btn.whatsapp:hover {
+            opacity: 0.9;
+        }
+
+        .action-btn.call {
+            background-color: #1b1f29;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .action-btn.call i {
+            color: var(--voodoo-orange);
+        }
+
+        .action-btn.call:hover {
+            background-color: #fff;
+            color: #000;
+        }
+
+        /* فوتر المنيو الدعائي */
+        .voodoo-footer {
+            text-align: center;
+            padding: 45px 20px;
+            font-size: 12px;
+            color: var(--text-gray);
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            margin-top: 40px;
+            background: linear-gradient(180deg, transparent, rgba(138, 43, 226, 0.08));
+            border-radius: 24px;
+            position: relative;
+            z-index: 1;
+            backdrop-filter: blur(5px);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="voodoo-container">
+        
+        <!-- استيكرات نيون بارزة وكبيرة بتتحرك في الخلفية فوق الباترن -->
+        <div class="floating-sticker st-1">🍔</div>
+        <div class="floating-sticker st-2">🍟</div>
+        <div class="floating-sticker st-3">🍕</div>
+        <div class="floating-sticker st-4">🥤</div>
+        
+        <!-- هيدر مطعم فودو الرئيسي والدعاية -->
+        <div class="voodoo-header">
+            <div class="voodoo-logo">VOODOO</div>
+            <p>سحر الشاورما والخلطات السورية اللي هتلحس وراها صوابعك! 🪄✨</p>
+            <span class="promo-badge"><i class="fa-solid fa-star"></i> الطعم اللي ملوش بديل - جرب السحر دلوقتي</span>
+        </div>
+
+        <!-- القسم الأول: سندوتشات شاورما -->
+        <div class="section-title">
+            <div class="title-content">
+                <i class="fa-solid fa-fire" style="color: var(--voodoo-orange);"></i>
+                <h2>سندوتشات شاورما نووور</h2>
+            </div>
+            <span class="title-tag">الأكثر طلباً 🔥</span>
+        </div>
+
+        <!-- صنف 1: شاورما فراخ -->
+        <div class="item-card">
+            <div class="item-image-box">
+                <img src="https://images.deliveryhero.io/image/talabat/MenuItems/63426038810793132.jpg" alt="شاورما فراخ">
+                <span class="item-status-tag">خلطة فودو السرية 🤤</span>
+                <div class="card-pop-sticker">🌯</div>
+            </div>
+            <div class="item-details">
+                <div class="item-meta">
+                    <h3 class="item-name">شاورما فراخ</h3>
+                </div>
+                <p class="item-description">قطع فراخ متبلة ومحمرة على السيخ بخلطة فودو السحرية، بتنزل في السندوتش مع الثومية الغرقانة والخيار المخلل المقرمش.</p>
+                <div class="price-container">
+                    <div class="price-box"><span class="price-type">سوري</span><span class="price-value">70 ج</span></div>
+                    <div class="price-box"><span class="price-type">فرنساوي</span><span class="price-value">75 ج</span></div>
+                </div>
+                <div class="action-bar">
+                    <a href="https://wa.me/201023212404?text=أريد%20طلب%20سندوتش%20شاورما%20فراخ" target="_blank" class="action-btn whatsapp">
+                        <i class="fa-brands fa-whatsapp fa-lg"></i> اطلب واتساب
+                    </a>
+                    <a href="tel:01023212404" class="action-btn call">
+                        <i class="fa-solid fa-phone"></i> إتصال فوري
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- صنف 2: شاورما فراخ مع بطاطس -->
+        <div class="item-card">
+            <div class="item-image-box">
+                <img src="https://images.deliveryhero.io/image/talabat/MenuItems/638210343202976203.jpg" alt="شاورما فراخ مع بطاطس">
+                <span class="item-status-tag">مكس الدمار الشامل 🍟</span>
+                <div class="card-pop-sticker">🍟</div>
+            </div>
+            <div class="item-details">
+                <div class="item-meta">
+                    <h3 class="item-name">شاورما فراخ مع بطاطس</h3>
+                </div>
+                <p class="item-description">السندوتش المتكامل! قطع الشاورما الجوسى مع أصابع البطاطس المحمرة الذهبية، متغرقين تومية لقمة هتاخدك لعالم تاني.</p>
+                <div class="price-container">
+                    <div class="price-box"><span class="price-type">سوري</span><span class="price-value">75 ج</span></div>
+                    <div class="price-box"><span class="price-type">فرنساوي</span><span class="price-value">80 ج</span></div>
+                </div>
+                <div class="action-bar">
+                    <a href="https://wa.me/201023212404?text=أريد%20طلب%20شاورما%20فراخ%20مع%20بطاطس" target="_blank" class="action-btn whatsapp">
+                        <i class="fa-brands fa-whatsapp fa-lg"></i> اطلب واتساب
+                    </a>
+                    <a href="tel:01023212404" class="action-btn call">
+                        <i class="fa-solid fa-phone"></i> إتصال فوري
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- صنف 3: شاورما فراخ مع موتزاريلا -->
+        <div class="item-card">
+            <div class="item-image-box">
+                <img src="https://images.deliveryhero.io/image/talabat/MenuItems/638426038827552599.jpg" alt="شاورما فراخ مع موتزاريلا">
+                <span class="item-status-tag">مطّة الجبنة الأسطورية 🧀</span>
+                <div class="card-pop-sticker">💥</div>
+            </div>
+            <div class="item-details">
+                <div class="item-meta">
+                    <h3 class="item-name">شاورما فراخ مع موتزاريلا</h3>
+                </div>
+                <p class="item-description">عشاق الموتزاريلا يجمعوا هنا! شاورما فراخ متغطية بطبقة سميكة من جبنة الموتزاريلا السايحة والساخنة اللي بتمط مع كل قطمة.</p>
+                <div class="price-container">
+                    <div class="price-box"><span class="price-type">سوري</span><span class="price-value">80 ج</span></div>
+                    <div class="price-box"><span class="price-type">فرنساوي</span><span class="price-value">85 ج</span></div>
+                </div>
+                <div class="action-bar">
+                    <a href="https://wa.me/201023212404?text=أريد%20طلب%20شاورما%20فراخ%20مع%20موتزاريلا" target="_blank" class="action-btn whatsapp">
+                        <i class="fa-brands fa-whatsapp fa-lg"></i> اطلب واتساب
+                    </a>
+                    <a href="tel:01023212404" class="action-btn call">
+                        <i class="fa-solid fa-phone"></i> إتصال فوري
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- صنف 4: شاورما عيش كيزر -->
+        <div class="item-card">
+            <div class="item-image-box">
+                <img src="https://images.deliveryhero.io/image/talabat/MenuItems/431189745_638144676100868494.jpg" alt="شاورما عيش كيزر">
+                <span class="item-status-tag">خفيف وسريع وبينجز 🍔</span>
+                <div class="card-pop-sticker">🍔</div>
+            </div>
+            <div class="item-details">
+                <div class="item-meta">
+                    <h3 class="item-name">شاورما عيش كيزر</h3>
+                </div>
+                <p class="item-description">العيش الكيزر الطازج والمحمص وخفيف على المعدة، محشي بقطع الشاورما الغنية ومغرق صوصات تفتح النفس.</p>
+                <div class="price-container">
+                    <div class="price-box"><span class="price-type">السعر الرسمي</span><span class="price-value">50 ج</span></div>
+                </div>
+                <div class="action-bar">
+                    <a href="https://wa.me/201023212404?text=أريد%20طلب%20شاورما%20عيش%20كيزر" target="_blank" class="action-btn whatsapp">
+                        <i class="fa-brands fa-whatsapp fa-lg"></i> اطلب واتساب
+                    </a>
+                    <a href="tel:01023212404" class="action-btn call">
+                        <i class="fa-solid fa-phone"></i> إتصال فوري
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- صنف 5: شاورما عيش شامي -->
+        <div class="item-card">
+            <div class="item-image-box">
+                <img src="https://images.deliveryhero.io/image/talabat/MenuItems/1665672803_638290740925916024.jpg" alt="شاورما عيش شامي">
+                <span class="item-status-tag">الأصالة الشامية القديمة 🥖</span>
+                <div class="card-pop-sticker">✨</div>
+            </div>
+            <div class="item-details">
+                <div class="item-meta">
+                    <h3 class="item-name">شاورما عيش شامي</h3>
+                </div>
+                <p class="item-description">شاورما دجاج على أصولها داخل العيش الشامي الأبيض الطازج والمميز، طعم شرقي أصيل ملوش مثيل.</p>
+                <div class="price-container">
+                    <div class="price-box"><span class="price-type">السعر الرسمي</span><span class="price-value">50 ج</span></div>
+                </div>
+                <div class="action-bar">
+                    <a href="https://wa.me/201023212404?text=أريد%20طلب%20شاورما%20عيش%20شامي" target="_blank" class="action-btn whatsapp">
+                        <i class="fa-brands fa-whatsapp fa-lg"></i> اطلب واتساب
+                    </a>
+                    <a href="tel:01023212404" class="action-btn call">
+                        <i class="fa-solid fa-phone"></i> إتصال فوري
+                    </a>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- القسم الثاني: سندوتشات سوري شرقي -->
+        <div class="section-title purple">
+            <div class="title-content">
+                <i class="fa-solid fa-bolt" style="color: var(--voodoo-purple);"></i>
+                <h2>سندوتشات سوري شرقي</h2>
+            </div>
+            <span class="title-tag">القرمشة اللي تفوقك ⚡</span>
+        </div>
+
+        <!-- صنف 6: سندوتش بطاطس -->
+        <div class="item-card">
+            <div class="item-image-box">
+                <img src="https://images.deliveryhero.io/image/talabat/MenuItems/638210343204908076.jpg" alt="سندوتش بطاطس سوري">
+                <span class="item-status-tag">ملك التوفير والشبع 🍟</span>
+                <div class="card-pop-sticker">🍟</div>
+            </div>
+            <div class="item-details">
+                <div class="item-meta">
+                    <h3 class="item-name">سندوتش بطاطس سوري أصلي</h3>
+                </div>
+                <p class="item-description">البطاطس الكريسبي الذهبية المحشوة داخل العيش السوري المقرمش على الجريل مع صوص الثومية الفاخر ورشة بهارات فودو السرية.</p>
+                <div class="price-container">
+                    <div class="price-box"><span class="price-type">سوري</span><span class="price-value">30 ج</span></div>
+                    <div class="price-box"><span class="price-type">فرنساوي</span><span class="price-value">35 ج</span></div>
+                </div>
+                <div class="action-bar">
+                    <a href="https://wa.me/201023212404?text=أريد%20طلب%20سندوتش%20بطاطس" target="_blank" class="action-btn whatsapp">
+                        <i class="fa-brands fa-whatsapp fa-lg"></i> اطلب واتساب
+                    </a>
+                    <a href="tel:01023212404" class="action-btn call">
+                        <i class="fa-solid fa-phone"></i> إتصال فوري
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- صنف 7: سندوتش بطاطس رومي -->
+        <div class="item-card">
+            <div class="item-image-box">
+                <img src="https://images.deliveryhero.io/image/talabat/MenuItems/638210343217036928.jpg" alt="سندوتش بطاطس رومي">
+                <span class="item-status-tag">إدمان جديد وغني 🧀</span>
+                <div class="card-pop-sticker">😋</div>
+            </div>
+            <div class="item-details">
+                <div class="item-meta">
+                    <h3 class="item-name">سندوتش بطاطس مع جبنة رومي</h3>
+                </div>
+                <p class="item-description">المكس الرهيب! البطاطس الساخنة المقرمشة مع ملوحة وطعم الجبنة الرومي القديمة السايحة على الجريل لتعطيك طعم غني لا يُقاوم.</p>
+                <div class="price-container">
+                    <div class="price-box"><span class="price-type">سوري</span><span class="price-value">40 ج</span></div>
+                    <div class="price-box"><span class="price-type">فرنساوي</span><span class="price-value">45 ج</span></div>
+                </div>
+                <div class="action-bar">
+                    <a href="https://wa.me/201023212404?text=أريد%20طلب%20سندوتش%20بطاطس%20رومي" target="_blank" class="action-btn whatsapp">
+                        <i class="fa-brands fa-whatsapp fa-lg"></i> اطلب واتساب
+                    </a>
+                    <a href="tel:01023212404" class="action-btn call">
+                        <i class="fa-solid fa-phone"></i> إتصال فوري
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- فوتر المنيو الدعائي -->
+        <div class="voodoo-footer">
+            <p style="font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 5px;">🔥 لو مجربتش فودو.. فاتك كتير من سحر الأكل 🔥</p>
+            <p>جميع الحقوق محفوظة لمطعم فودو © 2026</p>
+            <p style="margin-top: 6px; opacity: 0.4;">تجهيز فريش وساخن فور طلبك بأعلى جودة ونظافة تامة</p>
+        </div>
+
+    </div>
+
+</body>
+</html>
